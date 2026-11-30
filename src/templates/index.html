@@ -7,6 +7,16 @@
   <body>
     <h1>Ohtuvarasto</h1>
 
+    {% with messages = get_flashed_messages(category_filter=['error']) %}
+      {% if messages %}
+        <ul>
+          {% for message in messages %}
+            <li>{{ message }}</li>
+          {% endfor %}
+        </ul>
+      {% endif %}
+    {% endwith %}
+
     <h2>Luo varasto</h2>
     <form action="{{ url_for('luo_varasto') }}" method="post">
       <label for="nimi">Nimi</label>
